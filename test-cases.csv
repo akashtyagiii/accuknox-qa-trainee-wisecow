@@ -1,0 +1,17 @@
+ID,Area,Scenario,Steps,Expected Result,Priority
+TC01,Wisecow,App starts,curl check port 4499,Listening,High
+TC02,Wisecow,Valid request,curl localhost:4499,Cowsay and fortune,High
+TC03,Wisecow,Repeated,10 curl,All succeed,High
+TC04,Wisecow,Concurrent,Parallel curl,Served,Medium
+TC05,Wisecow,Malformed,Garbage via nc,Stays up,Medium
+TC06,Docker,Build,docker build,Succeeds,High
+TC07,Docker,Non-root,docker run,Response non-root,High
+TC08,Kubernetes,Pods,kubectl apply,Running Ready,High
+TC09,Kubernetes,Service,curl service,Routes to 4499,High
+TC10,Kubernetes,Self-heal,Delete pod,New pod,Medium
+TC11,Kubernetes,Limits probes,Inspect yaml,Set,Medium
+TC12,CICD,Build push,Push main,GHCR SHA image,High
+TC13,CICD,Rollout,Check image,Succeeds,High
+TC14,TLS,HTTPS,curl https,Valid TLS,Medium
+TC15,PS2,System health,bash system-health.sh,Threshold alert,Medium
+TC16,PS2,App health,bash app-health-check.sh,UP DOWN,Medium
